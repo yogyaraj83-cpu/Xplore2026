@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Participants</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">CAMPUS<span> EVENTS</span></a>
+    <a class="admin-link" href="/">Registration page</a>
+  </header>
+
+  <main class="container admin-container">
+    <section class="intro">
+      <p class="eyebrow">RESTRICTED AREA</p>
+      <h1>Participant <span>records.</span></h1>
+      <p class="intro-copy">Sign in with the administrator password to view registrations.</p>
+    </section>
+
+    <section class="admin-panel">
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="password">Administrator password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="primary-button" type="submit">Sign in <span>→</span></button>
+        <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="participantArea" hidden>
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow">REGISTRATION DATABASE</p>
+            <h2>Participants</h2>
+            <p id="participantCount" class="muted"></p>
+          </div>
+          <div class="table-actions">
+            <button id="refreshButton" class="secondary-button" type="button">Refresh</button>
+            <button id="logoutButton" class="secondary-button" type="button">Log out</button>
+          </div>
+        </div>
+        <div class="field search-field">
+          <label for="searchInput">Search participants</label>
+          <input id="searchInput" type="search" placeholder="Search by name, roll no, email or event">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Roll No</th><th>Email</th><th>Mobile</th><th>Event</th><th>Registered</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="participantsBody"></tbody>
+          </table>
+        </div>
+
+        <section id="editPanel" class="edit-panel" hidden aria-labelledby="editTitle">
+          <div class="table-heading"><div><p class="eyebrow">UPDATE RECORD</p><h2 id="editTitle">Edit participant</h2></div><button id="cancelEditButton" class="secondary-button" type="button">Cancel</button></div>
+          <form id="editForm" class="registration-form">
+            <div class="field"><label for="editName">Full name</label><input id="editName" name="name" maxlength="100" required></div>
+            <div class="field"><label for="editRollNo">Roll number</label><input id="editRollNo" name="rollNo" maxlength="30" required></div>
+            <div class="field"><label for="editEmail">Email</label><input id="editEmail" name="email" type="email" maxlength="150" required></div>
+            <div class="field"><label for="editMobile">Mobile</label><input id="editMobile" name="mobile" maxlength="20" required></div>
+            <div class="field"><label for="editEvent">Event</label><select id="editEvent" name="event" required></select></div>
+            <div class="field"><label>&nbsp;</label><button class="primary-button" type="submit">Save changes</button></div>
+            <p id="editMessage" class="form-message full-width" role="status"></p>
+          </form>
+        </section>
+        <p id="tableMessage" class="form-message" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Administrator access only.</footer>
+</body>
+</html>

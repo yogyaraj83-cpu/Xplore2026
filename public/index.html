@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Events | Register</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">CAMPUS<span> EVENTS</span></a>
+    <a class="admin-link" href="/participants.html">Admin</a>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">IDEAS. ENERGY. EXPERIENCE.</p>
+      <h1>Choose your <span>experience.</span></h1>
+      <p class="intro-copy">Four events. One campus. Pick the event you want to be part of.</p>
+    </section>
+
+    <section class="event-grid" aria-label="Available events">
+      <article class="event-card">
+        <span class="event-number">01 / EVENT</span>
+        <h2>Adventure</h2>
+        <p>Create the Craze</p>
+      </article>
+      <article class="event-card">
+        <span class="event-number">02 / EVENT</span>
+        <h2>DarkByte</h2>
+        <p>Beyond The Truth</p>
+      </article>
+      <article class="event-card">
+        <span class="event-number">03 / EVENT</span>
+        <h2>PromptPixel<span class="symbol">&lt;/&gt;</span></h2>
+        <p>Two Brains, One Vision</p>
+      </article>
+      <article class="event-card">
+        <span class="event-number">04 / EVENT</span>
+        <h2>Chaos Theory</h2>
+        <p>Expect The Unexpected.</p>
+      </article>
+    </section>
+
+    <section class="form-section" id="register">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>Event registration</h2>
+        <p>Fill in your details and select one event.</p>
+      </div>
+
+      <form id="registrationForm" class="registration-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="rollNo">Roll No</label>
+          <input id="rollNo" name="rollNo" type="text" placeholder="Your roll number" maxlength="30" required>
+        </div>
+        <div class="field">
+          <label for="email">Email ID</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" maxlength="150" required>
+        </div>
+        <div class="field">
+          <label for="mobile">Mobile No</label>
+          <input id="mobile" name="mobile" type="tel" placeholder="Your mobile number" maxlength="20" pattern="[0-9+() -]{7,20}" required>
+        </div>
+        <div class="field full-width">
+          <label for="event">Select event</label>
+          <select id="event" name="event" required>
+            <option value="">Choose an event</option>
+            <option value="Adventure">Adventure — Create the Craze</option>
+            <option value="DarkByte">DarkByte — Beyond The Truth</option>
+            <option value="PromptPixel&lt;/&gt;">PromptPixel&lt;/&gt; — Two Brains, One Vision</option>
+            <option value="Chaos Theory">Chaos Theory — Expect The Unexpected.</option>
+          </select>
+        </div>
+        <button class="primary-button full-width" id="submitButton" type="submit">Submit registration <span>→</span></button>
+        <p class="form-message full-width" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Campus Events. Make it memorable.</footer>
+</body>
+</html>
